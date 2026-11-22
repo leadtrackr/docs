@@ -16,8 +16,9 @@ You can identify the lead to update using any one of the following fields. At le
 
 1. `leadId`
 2. `uniqueIdentifier`
-3. `email`
-4. `phone`
+3. `uniqueEventId`
+4. `email`
+5. `phone`
 
 Only the highest-priority identifier is used — the others are ignored.
 
@@ -39,6 +40,10 @@ Only the highest-priority identifier is used — the others are ignored.
   Look up the lead by its user-provided unique identifier (e.g. your CRM lead ID).
 </ParamField>
 
+<ParamField body="uniqueEventId" type="string">
+  Look up the lead by the `uniqueEventId` it was created with (`formData.uniqueEventId`).
+</ParamField>
+
 <ParamField body="conversionId" type="string" required>
   The conversion label to apply. Use a **conversion label ID** (UUID) from your project's conversion labels, or one of the special values:
   - `"open"` — reset the lead to open status (no job is queued)
@@ -52,7 +57,7 @@ Only the highest-priority identifier is used — the others are ignored.
 </ParamField>
 
 <Note>
-At least one lead identifier (`leadId`, `email`, `phone`, or `uniqueIdentifier`) is required. The `leadId` field is no longer the only way to identify a lead.
+At least one lead identifier (`leadId`, `uniqueIdentifier`, `uniqueEventId`, `email`, or `phone`) is required. The `leadId` field is no longer the only way to identify a lead.
 </Note>
 
 ## Response

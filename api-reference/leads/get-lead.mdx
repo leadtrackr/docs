@@ -10,8 +10,9 @@ Provide exactly one identifier as a query parameter. If multiple are provided, t
 
 1. `leadId`
 2. `uniqueIdentifier`
-3. `email`
-4. `phone`
+3. `uniqueEventId`
+4. `email`
+5. `phone`
 
 Only the highest-priority identifier is used — the others are ignored. For `email` and `phone` lookups, the most recently created lead is returned when multiple matches exist.
 
@@ -23,6 +24,10 @@ Only the highest-priority identifier is used — the others are ignored. For `em
 
 <ParamField query="uniqueIdentifier" type="string">
   Look up a lead by its user-provided unique identifier (e.g. your CRM lead ID).
+</ParamField>
+
+<ParamField query="uniqueEventId" type="string">
+  Look up a lead by the `uniqueEventId` it was created with (`formData.uniqueEventId`).
 </ParamField>
 
 <ParamField query="email" type="string">
@@ -51,6 +56,7 @@ Only the highest-priority identifier is used — the others are ignored. For `em
     <ResponseField name="phone" type="string | null">Phone number</ResponseField>
     <ResponseField name="email" type="string | null">Email address</ResponseField>
     <ResponseField name="companyName" type="string | null">Company name</ResponseField>
+    <ResponseField name="companyId" type="string">Your own ID for the company. Only present when the lead has one.</ResponseField>
     <ResponseField name="price" type="number | null">Lead value in cents</ResponseField>
     <ResponseField name="note" type="string | null">Note attached to the lead</ResponseField>
     <ResponseField name="formData" type="object | null">Raw form submission data</ResponseField>

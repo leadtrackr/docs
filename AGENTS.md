@@ -57,6 +57,7 @@ These fields exist on the database lead record but are **not returned** by the p
 
 - Document `channelFlow` as the primary field name. Mention `lt_channelflow` as an accepted alias
 - Document `uniqueIdentifier` as the primary field name. Mention `unique_identifier` as an accepted alias
+- Document `userData.companyId` as the primary field name. Mention `company_id` as an accepted alias. Keep it to the one line in the `userData` list: no dedicated section and no request example
 
 ### Request example data
 
@@ -93,8 +94,9 @@ When an endpoint supports looking up a lead by identifier, the priority order is
 
 1. `leadId` (numeric, internal database ID)
 2. `uniqueIdentifier` (user-provided external ID)
-3. `email`
-4. `phone`
+3. `uniqueEventId` (the `formData.uniqueEventId` the lead was created with; accepted as a lookup key, still not returned in responses)
+4. `email`
+5. `phone`
 
 Only the highest-priority match is used. For email and phone lookups, the newest lead (most recent `createdAt`) is returned when multiple matches exist.
 

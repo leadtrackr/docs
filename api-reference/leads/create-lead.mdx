@@ -28,6 +28,7 @@ For **server-side** integrations where you control the backend, use [Create Serv
     <ParamField body="email" type="string" optional>Email address</ParamField>
     <ParamField body="phone" type="string" optional>Phone number (including country code, e.g. `+31612345678`)</ParamField>
     <ParamField body="companyName" type="string" optional>Company name</ParamField>
+    <ParamField body="companyId" type="string" optional>Your own ID for the company, such as a customer number. Leads with the same `companyId` are treated as the same company when company matching is on for the project. Max 255 characters. Also accepted as `company_id`.</ParamField>
   </Expandable>
 </ParamField>
 

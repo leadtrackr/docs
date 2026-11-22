@@ -3,6 +3,35 @@ title: "Changelog"
 description: "Product updates and announcements"
 ---
 
+<Update label="19-11-2026" description="Billing">
+  - **Billing**: Invoices by email per project. Add up to three addresses on the **Billing** tab and every paid invoice of that project is sent to them, with the project name in the subject and the PDF attached
+  - **Billing**: **Cancel subscription** and **Change plan** now open on the subscription of the project you are in, which keeps things apart when one account pays for several projects
+  - **Export**: Project admins can now export leads, next to the project owner
+</Update>
+
+<Update label="08-11-2026" description="Plans">
+  - **Starter plan**: Choose which ad platform your plan includes, Google Ads or Meta. Pick it per project under **Conversion Destinations** and switch once every 90 days. Your settings for the other platform stay stored
+</Update>
+
+<Update label="04-11-2026" description="LeadBot">
+  - **Notifications**: LeadBot entries get their own email, with every field the visitor filled in and direct links to call, mail or WhatsApp them. On by default, and configurable per project and per team member under Settings → Notifications
+</Update>
+
+<Update label="29-10-2026" description="Integrations">
+  - **Integrations**: LeadTrackr now checks whether the connection to your CRM still works. When an API token or login has expired you see it on the project pages and on the integration itself, with a **Test connection** button and a field to paste a new token
+  - **Integrations**: Choose the form name of leads an integration creates, from a field in the event or a fixed text. Leads from your CRM can then be told apart from website forms in the leads table and in Insights
+</Update>
+
+<Update label="20-10-2026" description="Insights">
+  - **Insights**: A new Insights page for every project. See your results over time, a funnel built from your own conversion labels, and breakdowns per channel, campaign, landing page, form and device, with a switch between first and last touch
+  - **Leads**: The leads table has the same filters as Insights, and they travel with you. **View leads** on Insights opens the table with your filters applied, and back again
+  - **Leads**: New **All** tab that shows every lead of the project in one list
+  - **Leads**: Search also finds a lead by an email address or phone number it had before it was merged, and merged leads are marked in the table
+  - **Lead Detail**: New visitor block with the country, device, IP address and browser of the visitor
+  - **Projects**: Star the projects you use most to keep them at the top of the overview, which now shows the newest projects first
+  - **Export**: Added GCLID, GBRAID, WBRAID, FBCLID and MSCLKID columns to the leads export
+</Update>
+
 <Update label="09-10-2026" description="LeadBot">
   - **LeadBot**: New reserved form key `company`. A field with this key now arrives in LeadTrackr as the lead's company name instead of only as a loose form field
   - **LeadBot**: New setting `whatsappLead: false` skips creating a lead for WhatsApp. WhatsApp still opens and the conversion event still fires, so your ad platforms keep measuring it
@@ -15,9 +44,32 @@ description: "Product updates and announcements"
   - Existing setups are unaffected: without the setting the teaser behaves as before
 </Update>
 
+<Update label="05-10-2026" description="Lead import">
+  - **Lead import**: Import leads from a CSV or Excel file. Map your columns, check the preview and start the import. Existing leads are recognised and completed instead of duplicated, statuses can be set or sent as conversions, and an import can be undone for 30 days
+  - **Data retention**: Have leads deleted automatically after 90 days, one year or two years. Off by default, set per project under Settings → Privacy → Data retention
+  - **Channel Path**: A returning customer now continues their journey. When someone comes back as a new lead, the earlier visits are shown in front of the new ones, and every repeat submission gets its own card with the form that was used
+  - **Leads**: Click an email address in the leads table to copy it
+</Update>
+
+<Update label="20-09-2026" description="Integrations">
+  - **Integrations**: Two new operators for mapping rules, **Does not equal** and **Matches regex**
+  - **Conversion Labels**: New labels send their conversion once per lead by default
+  - **Meta**: Pick the event for a label from a list of Meta's standard events
+</Update>
+
 <Update label="13-09-2026" description="Lead webhook">
   - **Lead webhook**: Send every new lead as JSON to your CRM or automation tool, with contact details, form data, click IDs, and the channel flow. Set it up under Project Settings → Notifications → Webhook. See [Send new leads to your CRM](/crm/lead-webhook)
   - Failed deliveries are retried once. After 10 failed leads in a row the webhook pauses itself, and you can resend missed leads in one click or a single lead from its details
+</Update>
+
+<Update label="10-09-2026" description="Leads">
+  - **Leads**: Delete leads, one at a time from the lead itself or several at once from the table
+  - **Gripp**: New integration. Paste your API token and LeadTrackr sets up the webhooks in Gripp for you, including the company and contact behind an offer
+</Update>
+
+<Update label="01-09-2026" description="ChatGPT Ads">
+  - **ChatGPT Ads**: Now live as a conversion destination on the Growth and Scale plans, with its own step in onboarding
+  - **Google Ads**: LeadTrackr tells you when the connection to your Google account has expired, and you can reconnect in one click
 </Update>
 
 <Update label="28-08-2026" description="v1.4.0">
