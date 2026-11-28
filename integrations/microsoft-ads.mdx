@@ -1,15 +1,82 @@
 ---
-title: "Microsoft Ads"
-description: "Send offline conversions from LeadTrackr to Microsoft Ads."
+title: "How to Set Up the Microsoft Ads Integration"
+sidebarTitle: "Microsoft Ads"
+description: "Send offline conversions from LeadTrackr to Microsoft Advertising (Bing Ads) using the UET Conversions API."
 icon: "microsoft"
 ---
 
+LeadTrackr sends your qualified and won leads to Microsoft Advertising through the **UET Conversions API**. Microsoft's bidding then optimizes on leads that became customers, not on form submissions.
+
 <Info>
-  **Coming Soon** — The Microsoft Ads integration is currently in development. Want early access? [Contact us](mailto:support@leadtrackr.io).
+  Microsoft Ads is available on the **Growth** and **Pro** plans.
 </Info>
 
-## What to Expect
+You need two things from Microsoft Advertising: your **UET tag ID** and a **Conversions API token**.
 
-The Microsoft Ads integration will allow you to send offline conversion data from LeadTrackr directly to Microsoft Advertising. This means Microsoft's algorithms can optimize your campaigns based on leads that actually became customers, not just form submissions.
+## Step 1: Open the Microsoft Ads Settings in LeadTrackr
 
-Stay tuned for updates.
+1. Go to your **Project Settings**
+2. Open the **Conversion Destinations** tab
+3. Click **Microsoft Ads**
+
+## Step 2: Find Your UET Tag ID
+
+1. In Microsoft Advertising, go to **Conversions** → [**UET tag**](https://ui.ads.microsoft.com/campaign/vnext/uettag)
+2. Copy the **Tag ID** of the UET tag on your website (for example `137001234`)
+
+Paste it into the **UET Tag ID** field in LeadTrackr.
+
+<Tip>
+  No UET tag yet? Create one on the same page and select **Use Conversions API** during setup.
+</Tip>
+
+## Step 3: Get a Conversions API Token
+
+1. On the same [**UET tag**](https://ui.ads.microsoft.com/campaign/vnext/uettag) page, create or edit your tag
+2. Go to the second step and select **Conversions API**
+3. Copy the token that appears
+
+Paste it into the **Conversions API Token** field in LeadTrackr and save.
+
+<Note>
+  Is the Conversions API option missing? Ask Microsoft Advertising support to enable it for your account.
+</Note>
+
+## Step 4: Test the Connection
+
+Click **Test the connection**. LeadTrackr saves your settings and sends one test event called `leadtrackr_connection_test`, with consent set to denied. It checks that your tag ID and token work together. The test does not count as a conversion and does not check your conversion goals.
+
+## Step 5: Create an Event Conversion Goal in Microsoft Advertising
+
+For every lead status you want to send, create a conversion goal in Microsoft Advertising:
+
+1. Go to **Conversions** → [**Conversion goals**](https://ui.ads.microsoft.com/campaign/vnext/conversiongoals)
+2. Create a goal of the type **Event**
+3. Set the **Action** to the event name you will use in LeadTrackr, for example `converted_lead`
+
+<Tip>
+  Turn on **Enhanced conversions** on the goal. LeadTrackr already sends hashed email addresses and phone numbers, which improves matching.
+</Tip>
+
+## Step 6: Link a Conversion Label
+
+1. In LeadTrackr, open **Conversion Labels** and edit the label you want to send (for example *Won*)
+2. Under **Microsoft Ads**, fill in the **Microsoft Ads Event Name**. It must match the **Action** of your Event goal exactly
+3. Save the label
+
+Event names start with a letter, use only letters, numbers and underscores, and are at most 40 characters.
+
+## How Leads Are Matched
+
+LeadTrackr matches each conversion to the original click with the Microsoft click ID (`msclkid`). When there is no click ID, it uses hashed email, hashed phone number and the UET visitor ID.
+
+## What's Next?
+
+<Card title="Set Up Conversion Labels" icon="tags" href="/conversion-labels/set-up-conversion-labels">
+  Link your lead statuses to conversion events on every ad platform
+</Card>
+
+## Further Reading
+
+- [UET Conversions API integration — Microsoft Learn](https://learn.microsoft.com/en-us/advertising/guides/uet-conversion-api-integration?view=bingads-13)
+- [Conversions API — Microsoft Advertising Help](https://help.ads.microsoft.com/#apex/ads/en/60239/2)
