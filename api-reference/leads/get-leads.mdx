@@ -85,7 +85,7 @@ Returns a paginated list of leads for the project associated with your API key. 
 </ResponseField>
 
 <ResponseField name="leads" type="object[]">
-  Array of lead objects. See [Get Lead](/api-reference/leads/get-lead) for the full lead object shape.
+  Array of lead objects, each with its full journey (`channelPath`, `submissions` and `statusHistory`). See [Get Lead](/api-reference/leads/get-lead) for the full lead object shape.
 </ResponseField>
 
 <ResponseField name="total" type="number">
@@ -176,6 +176,15 @@ echo "Page " . $data["page"] . " of " . $data["totalPages"];
       "userData": null,
       "attributionData": null,
       "channelFlow": null,
+      "channelPath": [],
+      "submissions": [
+        {
+          "at": "2026-03-15T10:30:00.000Z",
+          "type": "created",
+          "formName": "Contact Form"
+        }
+      ],
+      "statusHistory": [],
       "uniqueIdentifier": "crm-lead-456",
       "createdAt": "2026-03-15T10:30:00.000Z"
     }

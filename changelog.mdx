@@ -3,6 +3,13 @@ title: "Changelog"
 description: "Product updates and announcements"
 ---
 
+<Update label="03-12-2026" description="Export and API">
+  - **Export**: Export the full journey of every lead. The new **Journey** fields give every visit (**Channel Path**), every form submission (**Submissions**) and every conversion label with where it was sent (**Status History**), the same steps you see in the Channel Path of a lead
+  - **Export**: New export format **JSON**, with one object per lead and the journey as nested lists. Handy when you hand your leads to an AI tool
+  - **Export**: First and last channel are now also filled in for older leads that were missing them
+  - **API**: [Get Lead](/api-reference/leads/get-lead) and [Get Leads](/api-reference/leads/get-leads) return `channelPath`, `submissions` and `statusHistory` for every lead. The [lead webhook](/crm/lead-webhook) sends `channelPath`. `channelFlow` stays as it was
+</Update>
+
 <Update label="19-11-2026" description="Billing">
   - **Billing**: Invoices by email per project. Add up to three addresses on the **Billing** tab and every paid invoice of that project is sent to them, with the project name in the subject and the PDF attached
   - **Billing**: **Cancel subscription** and **Change plan** now open on the subscription of the project you are in, which keeps things apart when one account pays for several projects

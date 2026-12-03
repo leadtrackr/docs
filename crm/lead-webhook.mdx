@@ -123,13 +123,22 @@ Every new lead is sent as one request:
         "landingPage": "/contact"
       }
     ],
+    "channelPath": [
+      {
+        "at": "2026-11-02T09:50:32.120Z",
+        "source": "google",
+        "medium": "cpc",
+        "campaign": "Brand NL",
+        "landingPage": "/contact"
+      }
+    ],
     "uniqueIdentifier": null,
     "createdAt": "2026-11-02T10:15:31.000Z"
   }
 }
 ```
 
-The `lead` object has the same fields as the [Get Lead](/api-reference/leads/get-lead) response. The full lead is always sent, so pick the fields you need on your side.
+The `lead` object has the same fields as the [Get Lead](/api-reference/leads/get-lead) response, plus `platform`. Only `submissions` and `statusHistory` are left out: the webhook is sent when the lead is created, so there is nothing in them yet. The full lead is always sent, so pick the fields you need on your side.
 
 | Field | Use it for |
 |---|---|
@@ -137,7 +146,7 @@ The `lead` object has the same fields as the [Get Lead](/api-reference/leads/get
 | `lead.firstName`, `lead.lastName`, `lead.email`, `lead.phone`, `lead.companyName` | The contact and company in your CRM |
 | `lead.formName` | Which form the lead came from, for example to choose a pipeline or deal stage |
 | `lead.formData` | All form fields as they were submitted, including custom fields |
-| `lead.channelFlow` | The visits before the conversion. Use the first and last step for first click and last click source, medium, and campaign fields |
+| `lead.channelPath` | The visits before the conversion, oldest first. Use the first and last item for first click and last click source, medium, and campaign fields |
 | `lead.attributionData` | Click IDs such as `gclid`, plus the page where the lead converted |
 | `trigger` | `auto` for new leads, `manual` for a resend, `test` for a test |
 
@@ -176,7 +185,7 @@ Store `lead.id` in a field on the contact or deal. When the deal reaches a stage
 LeadTrackr then sends the offline conversion to Google Ads, Meta, and your other [conversion destinations](/integrations/google-ads). The ad platforms learn which campaigns bring in deals instead of form fills.
 
 <Tip>
-  **Example:** a B2B company sends every new lead through the webhook to n8n. n8n creates a contact and a deal in Teamleader, with the first and last click from `channelFlow` in custom fields. When a deal moves to the **Proposal sent** phase, n8n calls Update Lead Status with the stored lead ID. LeadTrackr sends the conversion to Google Ads, Meta, and LinkedIn.
+  **Example:** a B2B company sends every new lead through the webhook to n8n. n8n creates a contact and a deal in Teamleader, with the first and last click from `channelPath` in custom fields. When a deal moves to the **Proposal sent** phase, n8n calls Update Lead Status with the stored lead ID. LeadTrackr sends the conversion to Google Ads, Meta, and LinkedIn.
 </Tip>
 
 ## Delivery, retries, and pauses

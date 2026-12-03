@@ -16,6 +16,8 @@ Provide exactly one identifier as a query parameter. If multiple are provided, t
 
 Only the highest-priority identifier is used — the others are ignored. For `email` and `phone` lookups, the most recently created lead is returned when multiple matches exist.
 
+The lead includes its full journey: `channelPath` (every visit), `submissions` (every form submission) and `statusHistory` (every conversion label and where it was sent). These are the same steps you see in the **Channel Path** of the lead in LeadTrackr.
+
 ## Query parameters
 
 <ParamField query="leadId" type="number">
@@ -62,7 +64,45 @@ Only the highest-priority identifier is used — the others are ignored. For `em
     <ResponseField name="formData" type="object | null">Raw form submission data</ResponseField>
     <ResponseField name="userData" type="object | null">User contact data</ResponseField>
     <ResponseField name="attributionData" type="object | null">Attribution and tracking data</ResponseField>
-    <ResponseField name="channelFlow" type="string | null">Channel flow value</ResponseField>
+    <ResponseField name="channelFlow" type="object[] | null">The lead's visits as stored when the lead came in. Kept unchanged for existing integrations. For new integrations, use `channelPath`.</ResponseField>
+    <ResponseField name="channelPath" type="object[]">
+      Every visit before and around the conversion, oldest first. Empty when the lead has no visits. Fields without a value are left out.
+
+      <Expandable title="channelPath item">
+        <ResponseField name="at" type="string">When the visit started (ISO 8601). Missing for old visits without a time.</ResponseField>
+        <ResponseField name="source" type="string">Traffic source, for example `google`</ResponseField>
+        <ResponseField name="medium" type="string">Traffic medium, for example `cpc`</ResponseField>
+        <ResponseField name="campaign" type="string">Campaign name</ResponseField>
+        <ResponseField name="content" type="string">Ad content</ResponseField>
+        <ResponseField name="term" type="string">Search term or keyword</ResponseField>
+        <ResponseField name="landingPage" type="string">Path of the first page of the visit, without query string</ResponseField>
+      </Expandable>
+    </ResponseField>
+    <ResponseField name="submissions" type="object[]">
+      The form submission that created the lead, followed by every time the same person submitted a form again, oldest first.
+
+      <Expandable title="submissions item">
+        <ResponseField name="at" type="string">When the form was submitted (ISO 8601)</ResponseField>
+        <ResponseField name="type" type="string">`created` for the submission that created the lead, `resubmitted` for a repeat submission</ResponseField>
+        <ResponseField name="formName" type="string">The form that was used</ResponseField>
+        <ResponseField name="conversionPage" type="string">Host and path of the page the form was submitted on. Only on `created`.</ResponseField>
+        <ResponseField name="matchedBy" type="string">How the repeat submission was matched to this lead: `email`, `phone`, `unique_identifier` or `alias`. Only on `resubmitted`.</ResponseField>
+      </Expandable>
+    </ResponseField>
+    <ResponseField name="statusHistory" type="object[]">
+      Every conversion label the lead got, oldest first, with where the conversion was sent.
+
+      <Expandable title="statusHistory item">
+        <ResponseField name="at" type="string">When the lead got this status (ISO 8601)</ResponseField>
+        <ResponseField name="type" type="string">`label` for a conversion label, `lost` when the lead was marked lost, `reopened` when a result was undone</ResponseField>
+        <ResponseField name="status" type="string">Name of the conversion label at that moment</ResponseField>
+        <ResponseField name="conversionId" type="string">ID of the conversion label. Only present for a conversion label.</ResponseField>
+        <ResponseField name="by" type="string">What set the status: `dashboard`, `api`, `integration`, `import` or `automatic`</ResponseField>
+        <ResponseField name="sentTo" type="string[]">Ad platforms and destinations that received the conversion, for example `google_ads` or `meta`. Empty when nothing was sent.</ResponseField>
+        <ResponseField name="backfilled" type="boolean">`true` when the conversion was sent later. `at` is then the original time. Only present when `true`.</ResponseField>
+        <ResponseField name="sentAt" type="string">When a backfilled conversion was actually sent (ISO 8601)</ResponseField>
+      </Expandable>
+    </ResponseField>
     <ResponseField name="uniqueIdentifier" type="string | null">User-provided identifier linking the lead to an external system</ResponseField>
     <ResponseField name="createdAt" type="string">ISO 8601 timestamp</ResponseField>
   </Expandable>
@@ -129,7 +169,51 @@ print_r($data["lead"]);
       "gclid": "abc123",
       "cid": "1234567890.1234567890"
     },
-    "channelFlow": null,
+    "channelFlow": [
+      {
+        "timestamp": 1773560400000,
+        "channel": { "source": "google", "medium": "cpc", "campaign": "Brand NL" },
+        "landingPage": "/pricing"
+      },
+      {
+        "timestamp": 1773570600000,
+        "channel": { "source": "(direct)", "medium": "(none)" },
+        "landingPage": "/contact"
+      }
+    ],
+    "channelPath": [
+      {
+        "at": "2026-03-15T07:40:00.000Z",
+        "source": "google",
+        "medium": "cpc",
+        "campaign": "Brand NL",
+        "landingPage": "/pricing"
+      },
+      {
+        "at": "2026-03-15T10:30:00.000Z",
+        "source": "(direct)",
+        "medium": "(none)",
+        "landingPage": "/contact"
+      }
+    ],
+    "submissions": [
+      {
+        "at": "2026-03-15T10:30:00.000Z",
+        "type": "created",
+        "formName": "Contact Form",
+        "conversionPage": "www.example.com/contact"
+      }
+    ],
+    "statusHistory": [
+      {
+        "at": "2026-03-18T14:05:00.000Z",
+        "type": "label",
+        "status": "Qualified",
+        "conversionId": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+        "by": "api",
+        "sentTo": ["google_ads", "meta"]
+      }
+    ],
     "uniqueIdentifier": "crm-lead-456",
     "createdAt": "2026-03-15T10:30:00.000Z"
   }
