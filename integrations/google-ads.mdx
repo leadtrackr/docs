@@ -1,7 +1,7 @@
 ---
 title: "Setting Up Google Ads Conversions"
 sidebarTitle: "Google Ads"
-description: "Send offline conversions to Google Ads from LeadTrackr by connecting your account and creating conversion actions."
+description: "Send offline conversions to Google Ads from LeadTrackr by connecting your account and creating conversion actions straight from LeadTrackr."
 icon: "google"
 ---
 
@@ -9,17 +9,16 @@ To send offline conversions to Google Ads from LeadTrackr, you'll need to:
 
 1. Connect your Google account
 2. Select your Google Ads account
-3. Create one or more **offline conversion actions** in Google Ads
-4. Link those conversions to your **conversion labels** in LeadTrackr
+3. Create a conversion label and link it to a Google Ads **conversion action**. You can create that conversion action directly from LeadTrackr
 
-## Step 1: Connect Your Google Account
+## Step 1: Connect your Google account
 
 Start by connecting your Google account inside LeadTrackr:
 
 1. Go to your **Project Settings**
-2. Click on **Manage Google Connection**
-3. Click **Connect Google Account**
-4. Follow the prompts to authorize your account
+2. Click **Conversion Destinations** in the menu
+3. Click **Google Connection**
+4. Click **Connect Google Account** and follow the prompts to authorize your account
 
 <Info>Make sure this Google account has access to your Google Ads account.</Info>
 
@@ -27,9 +26,9 @@ Start by connecting your Google account inside LeadTrackr:
   <img src="/images/integrations/google-ads-1.png" alt="Connect Google account" />
 </Frame>
 
-## Step 2: Select Your Google Ads Account
+## Step 2: Select your Google Ads account
 
-Once connected, go to the **Google Ads Integration** tab.
+Once connected, click **Google Ads** under **Conversion Destinations**.
 
 1. Choose the Google Ads account you want to use
 
@@ -39,85 +38,95 @@ Using a Google MCC (manager) account? First select the MCC, then choose the sub-
   <img src="/images/integrations/google-ads-2.png" alt="Select Google Ads account" />
 </Frame>
 
-## Step 3: Create an Offline Conversion Action in Google Ads
+## Step 3: Create a conversion action from LeadTrackr
 
-Next, set up a new conversion action inside your Google Ads account:
+You no longer need to open Google Ads to create an offline conversion action. LeadTrackr creates it for you in the Google Ads account you selected.
+
+1. Go to **Project Settings** → **Conversion Labels**
+2. Click **Add Conversion Label** (or edit an existing label)
+3. On the **Platform Integrations** tab, find the **Google Ads** block
+4. Under **Conversion Action**, select **+ Create new conversion action (recommended)**
+5. Fill in the fields in the **Create conversion action in Google Ads** panel (see below)
+6. Click **Add Label** (or **Update Label**)
+
+LeadTrackr creates the conversion action in Google Ads and links it to this label straight away.
+
+### Conversion action fields
+
+| Field | What to fill in |
+|---|---|
+| **Conversion name** | The name shown in Google Ads. It defaults to `LeadTrackr — <label name>` and must be unique within your Google Ads account |
+| **Goal** | **Primary** counts towards your automated bidding. **Secondary** is tracked, but does not influence bidding |
+| **Category** | The type of conversion, for example `QUALIFIED_LEAD`, `CONVERTED_LEAD` or `BOOK_APPOINTMENT`. Pick the one that matches the lead stage |
+| **Conversion value** | **Dynamic with default** (recommended) uses the lead value when it's available and falls back to the default value. **Fixed value** always sends the same value. Choose the currency next to the value |
+
+<Tip>
+Need help choosing names, goals and categories? Read: [Structure Your Conversion Labels for Better Ad Performance](/conversion-labels/structure-conversion-labels)
+</Tip>
+
+<Note>
+You can change these settings later inside Google Ads, for example the click-through conversion window or the attribution model.
+</Note>
+
+### Use an existing conversion action
+
+Already have an offline conversion action in Google Ads? Select it from the **Conversion Action** list instead. The list only shows conversion actions that support offline conversion imports.
+
+Created a conversion action in Google Ads while LeadTrackr was open? Click the refresh button next to the list to load it.
+
+### Don't send this label to Google Ads
+
+Select **None — don't send to Google Ads** to create a label without a Google Ads conversion. Leads with this label are then skipped for Google Ads.
+
+<Accordion title="Prefer to create the conversion action in Google Ads yourself?">
+
+You can still create the offline conversion action manually in Google Ads, then select it in LeadTrackr as an existing conversion action.
 
 1. Open your **Google Ads account**
-2. Navigate to: **Tools & Settings** → **Goals** → **Summary**
-3. Click **+ New Conversion Action**
+2. Go to **Goals** → **Conversions** → **Summary**
+3. Click **+ New conversion action**
 
 <Frame>
   <img src="/images/integrations/google-ads-3.png" alt="New conversion action" />
 </Frame>
 
-### Create a New Source
-
-1. Select **Conversions offline**
-2. Click **Add data source**
+4. Select **Conversions offline** and click **Add data source**
 
 <Frame>
   <img src="/images/integrations/google-ads-4.png" alt="Select offline conversions" />
 </Frame>
 
-In the data source settings:
-
-- Select **Skip this step and set up a data source later**
-- Tick the checkbox under **Customer Data**
-
-Then click **Save and continue**.
+5. Select **Skip this step and set up a data source later**, tick the checkbox under **Customer Data** and click **Save and continue**
 
 <Frame>
   <img src="/images/integrations/google-ads-5.png" alt="Data source settings" />
 </Frame>
 
-### Define Your Conversion Name & Category
-
-Now define the **conversion name** that will later be linked to a conversion label in LeadTrackr.
-
-<Tip>
-Need help choosing the right names and categories? Read: [Structure Your Conversion Labels for Better Ad Performance](/conversion-labels/structure-conversion-labels)
-</Tip>
-
-### Set Conversion Details
-
-1. Choose a **conversion category** that matches the lead stage:
-    - **Qualified Lead**
-    - **Converted Lead**
-    - Or any other category that fits your funnel
+6. Enter a **conversion name** and choose a **conversion category** that matches the lead stage, such as **Qualified Lead** or **Converted Lead**
 
 <Frame>
   <img src="/images/integrations/google-ads-6.png" alt="Conversion category" />
 </Frame>
 
-2. Click **Add conversion actions**
-3. Select **Connect data source later**
+7. Click **Add conversion actions** and select **Connect data source later**
 
 <Frame>
   <img src="/images/integrations/google-ads-7.png" alt="Add conversion actions" />
 </Frame>
 
-### Recommended Conversion Settings
+8. Back in LeadTrackr, click the refresh button next to **Conversion Action** and select your new conversion action
 
-If you're unsure what to choose, we recommend the following:
+</Accordion>
 
-| Setting | Recommended value |
-|---|---|
-| **Value** | Use different values for each conversion |
-| **Count** | One |
-| **Click-through conversion window** | 90 days |
-| **Engaged-view conversion window** | 3 days |
-| **Attribution model** | Data-driven |
+## What's next?
 
-## What's Next?
-
-Now that your offline conversions are set up in Google Ads, go back to LeadTrackr and set up your **conversion labels** to link your internal lead statuses to Google Ads conversion events.
+Your Google Ads conversion actions are now linked to your conversion labels. Read more about all label settings, such as **Mark as done** and conversion counting:
 
 <Card title="Set Up Conversion Labels" icon="tags" href="/conversion-labels/set-up-conversion-labels">
   Link lead statuses like "Quote Sent" or "Customer Signed" to Google Ads conversions
 </Card>
 
-## Further Reading
+## Further reading
 
 - [About offline conversion imports — Google Ads Help](https://support.google.com/google-ads/answer/2998031)
 - [Enhanced conversions for leads — Google Ads Help](https://support.google.com/google-ads/answer/11347292)
